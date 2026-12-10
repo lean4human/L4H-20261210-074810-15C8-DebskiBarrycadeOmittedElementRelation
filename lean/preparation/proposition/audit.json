@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 0 the Lean sum has one term, corresponding to the first paper prefix of length 1.",
+      "clause": "partial-sums",
+      "conclusion": "Membership means equality to one complete nonempty prefix sum of the given sequence.",
+      "definitions": "The Lean set contains the sum of mu over indices 0 through k. This is the paper sum from 1 through k + 1 after shifting indices.",
+      "dependencies": "This definition uses natural-number finite sums and feeds the union of earlier-row partial sums in the recurrence.",
+      "hypotheses": "The paper uses sequences of positive entries. The auxiliary function accepts natural-valued sequences and is applied here to the greedy rows.",
+      "nonvacuity": "The first entry of each given sequence supplies a prefix sum by choosing k = 0.",
+      "quantifiers": "A natural witness k represents the paper prefix length k + 1, ranging over every positive length.",
+      "scope_and_credit": "Section 3, page 4, defines the nonempty partial sums of a quasi-permutation used in the authors’ construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty current prefix gives sum zero and a vacuous freshness check. For the first row the union of earlier-row partial sums is empty.",
+      "clause": "greedy-entry",
+      "conclusion": "On a nonempty set of eligible naturals, sInf returns the least candidate, exactly the choice made in Algorithm 1.",
+      "definitions": "The eligibility set intersects positivity, absence from the current prefix, and absence of the extended prefix sum from all earlier-row prefix sums.",
+      "dependencies": "The definition uses the partial-sum helper and lexicographic recursion on row and entry indices. General nonemptiness comes from the paper’s Theorem 2.",
+      "hypotheses": "The recurrence computes the current prefix from smaller entry indices and earlier full rows from smaller row indices.",
+      "nonvacuity": "Theorem 2 proves existence at each step. Each earlier row has O(√x) prefix sums up to x, leaving infinitely many candidate sums after a finite prefix is excluded.",
+      "quantifiers": "Natural indices r and k select paper row r + 1 and entry k + 1. Fin k covers its earlier entries and the subtype j < r covers earlier rows.",
+      "scope_and_credit": "Theorem 2, page 5, and Algorithm 1, page 11, specify this greedy quasi-barrycade construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 3, page 5 gives the singleton omitted set with value 2. Zero is excluded from the set by 0 < m.",
+      "clause": "least-omitted-entry",
+      "conclusion": "The quantified n is the paper value A₁(i) whenever the omitted set contains a positive integer.",
+      "definitions": "IsLeast packages membership in the set of omitted positive values together with comparison to every other element of that set.",
+      "dependencies": "Omission uses the full greedy row at every column. Well-ordering of the natural numbers identifies an existing least omitted value uniquely.",
+      "hypotheses": "The target antecedent supplies an actual least element n of the omitted set for the row indexed by i - 1.",
+      "nonvacuity": "The third row explicitly omits 2, so its instance has an inhabited antecedent and a concrete least element.",
+      "quantifiers": "The set ranges over natural m with m positive, and omission requires that every natural entry index k has a value different from m.",
+      "scope_and_credit": "The authors define A₁ on page 5. Their separate Conjecture 2(1), page 6, asks for the omitted set itself to be a singleton.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For i = 3 the expression is the value at Lean row 2 and column 0, which the displayed paper row gives as 4.",
+      "clause": "first-entry",
+      "conclusion": "The left side of the Lean equality is exactly the A₂ value of the same row whose omission set appears in the antecedent.",
+      "definitions": "The zero-based column 0 represents the paper’s column 1, and the Lean row i - 1 represents the paper row i.",
+      "dependencies": "The expression reads the first entry from the same recursive row function used to test whether a value occurs.",
+      "hypotheses": "For the target’s range i ≥ 3, the shift i - 1 is the usual predecessor of a positive row index.",
+      "nonvacuity": "The paper’s greedy choice always has a candidate, including the empty-prefix step that fixes A₂.",
+      "quantifiers": "For each row index used in the relation, the first-entry expression fixes the Lean column to zero.",
+      "scope_and_credit": "The definition of A₂ is on page 5 before the printed relation, and paper Table 2 lists its first entries starting at row 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The printed equality on page 6 includes i = 3. The preceding computational observation states the relation starting at i = 4.",
+      "clause": "printed-range-and-guard",
+      "conclusion": "At each allowed row the implication requires the stated relation whenever a least omitted positive value is available.",
+      "definitions": "The phrase that A₁ is defined is represented by a supplied IsLeast witness, using the least omitted positive value of that particular row.",
+      "dependencies": "The source’s construction gives the fixed row, and the least-element set gives the witness used by the universal implication.",
+      "hypotheses": "Both 3 ≤ i and the least-element predicate are antecedents. The latter encodes definition of A₁ at i without requiring the omitted set to be a singleton.",
+      "nonvacuity": "Page 5 supplies i = 3 and n = 2, satisfying the index bound and the least-element antecedent.",
+      "quantifiers": "The outer universal quantifier covers every integer i ≥ 3 via the identical natural-number range. The inner universal quantifier covers each proposed least omitted value.",
+      "scope_and_credit": "The six authors printed the tested range in §3.1, Conjecture 2(2). The independent Conjecture 2(1) concerns existence and uniqueness of all omissions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The third row has first entry 4 and least omitted positive value 2, giving the failed equality 4 = 3.",
+      "clause": "successor-identity",
+      "conclusion": "The right operand is the least omitted positive value plus one. This is the positive equality whose negation is the proof submission direction.",
+      "definitions": "The left operand represents A₂(i), and n represents A₁(i) through the least-element premise.",
+      "dependencies": "This conclusion depends on the greedily generated row and the least-element premise. The fixed result type is the negation of the identical claim.",
+      "hypotheses": "The equality inherits the printed lower bound i ≥ 3 and the least-omission predicate for row i.",
+      "nonvacuity": "The source explicitly supplies both values at the admitted third-row instance, and the fixed theorem establishes that instance in Lean.",
+      "quantifiers": "The identity is required at every natural row index admitted by the outer bound and for its least omitted value.",
+      "scope_and_credit": "The paper’s six authors give both values underlying the counterexample on page 5. The pinned TrureTuring result establishes the formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33d455b5713ddbd6ca76dc86e5007cfc6f4eb75b7c53ee17f2fcc5d96aebb2b3",
+  "repository": "lean4human/L4H-20261210-074810-15C8-DebskiBarrycadeOmittedElementRelation",
+  "reviewer_operation": "site-review-vIsj6uiFICo6UkecMLzAPSVYMq0XaCV0OujA-dLzO1Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target cover the nonempty prefix sums, both eligibility constraints and positivity, the least omitted value, the first entry, the exact bound i ≥ 3, and the successor equality from §3.1. The positive target accommodates the separate disproof direction. The paper gives the actual third-row witness on page 5 and the pinned declaration refutes the corresponding universal claim.",
+  "source_digest": "849dbd6343e9275f9706e48876fa71b79f14a1cee135c5b73289e95b38daa854",
+  "target_id": "proposition"
+}
