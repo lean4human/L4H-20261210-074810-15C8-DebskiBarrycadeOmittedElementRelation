@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-074810-15C8-DebskiBarrycadeOmittedElementRelation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For each $i\\ge2$, let $A_1(i)$ be the least positive integer omitted from the greedy row $\\rho_i$ whenever such an integer exists, and let $A_2(i)=\\rho_i(1)$ be its first entry. Prove or disprove the printed relation in Conjecture 2(2): for every integer $i\\ge3$, whenever $A_1(i)$ is defined,\n\n$$A_2(i)=A_1(i)+1.$$\n\nThe equation is asserted with the lower endpoint $i=3$ as printed in the conjecture. Conjecture 2(1), asserting exactly one omitted positive integer in every row after the first, is a separate assertion.",
+          "title": "Dębski et al., Finite and infinite barrycades, Conjecture 2(2) on the omitted element and first entry",
+          "value": "The relation links the first entry of a greedy row to the least positive integer it omits. The lower endpoint matters: the third row supplied in the source distinguishes the literal printed conjecture from the observed relation beginning at the fourth row."
+        },
+        "zh": {
+          "statement": "对每个 $i\\ge2$，若贪心行 $\\rho_i$ 存在未出现的正整数，记其中最小者为 $A_1(i)$，并记该行首项为 $A_2(i)=\\rho_i(1)$。证明或否证猜想 2(2) 的印刷陈述：对每个整数 $i\\ge3$，只要 $A_1(i)$ 有定义，就有\n\n$$A_2(i)=A_1(i)+1.$$\n\n公式按猜想的印刷陈述包含下端点 $i=3$。猜想 2(1) 另行断言除第一行外每行恰好遗漏一个正整数。",
+          "title": "Dębski 等《有限与无限 barrycade》猜想 2(2)：遗漏元素与行首关系",
+          "value": "该关系将贪心行的首项与其遗漏的最小正整数联系起来。下端点决定命题的范围，原文所列第三行使印刷猜想与从第四行起的实验观察产生差异。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michał Dębski",
+          "Jarosław Grytczuk",
+          "Paweł Naroski",
+          "Bartłomiej Pawlik",
+          "Jakub Przybyło",
+          "Małgorzata Śleszyńska-Nowak"
+        ],
+        "locator": "§3.1, p. 6, Conjecture 2(2), as printed with i ≥ 3. The greedy construction and the definitions of A1 and A2 appear on pp. 5–6, and Algorithm 1 is on p. 11.",
+        "path": "README.md",
+        "prior_credit": "The six authors printed the universal relation as Conjecture 2(2). Their explicit third row and the stated omitted value on p. 5 already imply a counterexample at i=3: A₁(3)=2 and A₂(3)=4. The preceding observation on p. 6 uses i≥4. TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 formally refutes the printed relation, including verification of the greedy row recurrence and the least omitted value.",
+        "revision": "d4f14db0cfb654fafd935c0dde0a8fb9384de1ed",
+        "sha256": "849dbd6343e9275f9706e48876fa71b79f14a1cee135c5b73289e95b38daa854"
+      },
+      "state": "preparing",
+      "target_digest": "22c3715904957f79ae2a2a1b22a4178b7991606ca8725a7f4b2619b4863204cd"
+    }
+  }
 }
