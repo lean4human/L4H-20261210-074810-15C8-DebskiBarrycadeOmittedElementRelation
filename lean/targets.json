@@ -24,6 +24,30 @@
           "value": "该关系将贪心行的首项与其遗漏的最小正整数联系起来。下端点决定命题的范围，原文所列第三行使印刷猜想与从第四行起的实验观察产生差异。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty prefix has sum zero and the first row has no earlier-row restrictions. The printed lower endpoint i = 3 gives A₁(3) = 2 and A₂(3) = 4.",
+        "correspondence": {
+          "conclusion": "The first value in the selected greedy row equals the successor of its least omitted positive value.",
+          "correspondence": "Paper entry ρᵢ(k) maps to debskiBarrycadeRow (i - 1) (k - 1). The paper set of nonempty prefix sums and the omission predicate cover the same entry ranges after shifting.",
+          "definitions": "Section 3, Theorem 2, and Algorithm 1 supply nonempty partial sums, prefix freshness, and the greedy least-candidate rule over positive integers.",
+          "hypotheses": "The target uses the index bound 3 ≤ i and a witness that the positive omission set for row i has a least element.",
+          "reviewer": "site-review-vIsj6uiFICo6UkecMLzAPSVYMq0XaCV0OujA-dLzO1Y",
+          "scope": "The target covers the printed Conjecture 2(2). Conjecture 2(1) asks about singleton complements, and the preceding observation on page 6 starts at the fourth row.",
+          "source_statement": "In §3.1, page 6, Conjecture 2(2) prints A₂(i) = A₁(i) + 1 for every i ≥ 3. Page 5 defines both quantities for the greedy rows."
+        },
+        "dependencies": "The frozen proposition uses the natural-number order and finite sums in Mathlib and two local definitions. The proof file imports the fixed TrureTuring module and cites its result.",
+        "domains": "The paper defines natural numbers as positive integers. Lean naturals represent row labels subject to 3 ≤ i, positive row candidates through 0 < a, and zero-based positions by shifting the paper labels.",
+        "evidence": {
+          "audit_sha256": "c648aeb88e520812a0b7e4264dd5f43fb157c5111737e24a938ecad8bd1722a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "33d455b5713ddbd6ca76dc86e5007cfc6f4eb75b7c53ee17f2fcc5d96aebb2b3"
+        },
+        "nonvacuity": "Theorem 2 establishes admissible greedy choices at every step. The third row supplies an explicit least omitted value 2, so the endpoint test satisfies the antecedent.",
+        "preparer": "site-publication-d4f14db0cfb654fafd935c0dde0a8fb9384de1ed",
+        "reviewer": "site-review-vIsj6uiFICo6UkecMLzAPSVYMq0XaCV0OujA-dLzO1Y",
+        "source_sha256": "849dbd6343e9275f9706e48876fa71b79f14a1cee135c5b73289e95b38daa854",
+        "target_digest": "22c3715904957f79ae2a2a1b22a4178b7991606ca8725a7f4b2619b4863204cd"
+      },
       "source": {
         "authors": [
           "Michał Dębski",
@@ -39,7 +63,7 @@
         "revision": "d4f14db0cfb654fafd935c0dde0a8fb9384de1ed",
         "sha256": "849dbd6343e9275f9706e48876fa71b79f14a1cee135c5b73289e95b38daa854"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "22c3715904957f79ae2a2a1b22a4178b7991606ca8725a7f4b2619b4863204cd"
     }
   }
