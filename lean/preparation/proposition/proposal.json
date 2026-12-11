@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a sequence $\\mu=(a_1,a_2,\\ldots)$, write $S_\\mu=\\{\\sum_{j=1}^k a_j:k\\ge1\\}$.",
+      "id": "partial-sums",
+      "lean_fragment": "{s | ∃ k, s = ∑ i ∈ Finset.range (k + 1), mu i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the first $k-1$ entries of row $i$ have sum $s$, choose $\\rho_i(k)$ to be the least positive integer $a$ that does not occur among those entries and satisfies $s+a\\notin\\bigcup_{j<i}S_{\\rho_j}$.",
+      "id": "greedy-entry",
+      "lean_fragment": "sInf {a | 0 < a ∧ (∀ i : Fin k, debskiBarrycadeRow r i ≠ a) ∧\n      (∑ i : Fin k, debskiBarrycadeRow r i) + a ∉\n        ⋃ j : {j // j < r}, debskiBarrycadePartialSums (fun n => debskiBarrycadeRow j.1 n)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $A_1(i)$ be the least positive integer omitted from the greedy row $\\rho_i$ whenever such an integer exists",
+      "id": "least-omitted-entry",
+      "lean_fragment": "IsLeast {m : ℕ | 0 < m ∧ ∀ k, debskiBarrycadeRow (i - 1) k ≠ m} n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $A_2(i)=\\rho_i(1)$ be its first entry",
+      "id": "first-entry",
+      "lean_fragment": "debskiBarrycadeRow (i - 1) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every integer $i\\ge3$, whenever $A_1(i)$ is defined,",
+      "id": "printed-range-and-guard",
+      "lean_fragment": "∀ i : ℕ, 3 ≤ i → ∀ n : ℕ,\n  IsLeast {m : ℕ | 0 < m ∧ ∀ k, debskiBarrycadeRow (i - 1) k ≠ m} n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A_2(i)=A_1(i)+1.$$",
+      "id": "successor-identity",
+      "lean_fragment": "debskiBarrycadeRow (i - 1) 0 = n + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d4f14db0cfb654fafd935c0dde0a8fb9384de1ed",
+  "reading": {
+    "en": {
+      "contribution": "The target represents positive candidates and nonempty prefix sums on natural numbers, uses zero-based row entries, and states the successor equality for every row from the third with a least omitted value.",
+      "credit": "Dębski, Grytczuk, Naroski, Pawlik, Przybyło, and Śleszyńska-Nowak supplied the construction, conjecture, and third-row data. The fixed TrureTuring declaration provides the formal refutation.",
+      "motivation": "The conjecture compares the first entry of a greedily constructed row with its least omitted positive integer. The third row tests the printed lower endpoint.",
+      "statement": "For each $i\\ge2$, let $A_1(i)$ be the least positive integer omitted from the greedy row $\\rho_i$ whenever such an integer exists, and let $A_2(i)=\\rho_i(1)$ be its first entry. Prove or disprove the printed relation in Conjecture 2(2): for every integer $i\\ge3$, whenever $A_1(i)$ is defined,\n\n$$A_2(i)=A_1(i)+1.$$\n\nThe equation is asserted with the lower endpoint $i=3$ as printed in the conjecture. Conjecture 2(1), asserting exactly one omitted positive integer in every row after the first, is a separate assertion.",
+      "title": "Dębski et al., Finite and infinite barrycades, Conjecture 2(2) on the omitted element and first entry"
+    },
+    "zh": {
+      "contribution": "冻结目标用自然数表示正整数候选和非空前缀的部分和，用从零开始的下标表示行与项，并在最小遗漏值存在时要求从第三行起满足后继等式。",
+      "credit": "Dębski、Grytczuk、Naroski、Pawlik、Przybyło 和 Śleszyńska-Nowak 给出构造、猜想和第三行的数据。固定版本中的 TrureTuring 声明给出形式化否证。",
+      "motivation": "猜想比较贪心构造中各行的首项与该行遗漏的最小正整数。论文给出的第三行可以检验刊印范围的下端点。",
+      "statement": "对每个 $i\\ge2$，若贪心行 $\\rho_i$ 存在未出现的正整数，记其中最小者为 $A_1(i)$，并记该行首项为 $A_2(i)=\\rho_i(1)$。证明或否证猜想 2(2) 的印刷陈述：对每个整数 $i\\ge3$，只要 $A_1(i)$ 有定义，就有\n\n$$A_2(i)=A_1(i)+1.$$\n\n公式按猜想的印刷陈述包含下端点 $i=3$。猜想 2(1) 另行断言除第一行外每行恰好遗漏一个正整数。",
+      "title": "Dębski 等《有限与无限 barrycade》猜想 2(2)：遗漏元素与行首关系"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-074810-15C8-DebskiBarrycadeOmittedElementRelation",
+  "review_scope": {
+    "boundary_cases": "The empty prefix has sum zero and the first row has no earlier-row restrictions. The printed lower endpoint i = 3 gives A₁(3) = 2 and A₂(3) = 4.",
+    "correspondence": {
+      "conclusion": "The first value in the selected greedy row equals the successor of its least omitted positive value.",
+      "correspondence": "Paper entry ρᵢ(k) maps to debskiBarrycadeRow (i - 1) (k - 1). The paper set of nonempty prefix sums and the omission predicate cover the same entry ranges after shifting.",
+      "definitions": "Section 3, Theorem 2, and Algorithm 1 supply nonempty partial sums, prefix freshness, and the greedy least-candidate rule over positive integers.",
+      "hypotheses": "The target uses the index bound 3 ≤ i and a witness that the positive omission set for row i has a least element.",
+      "reviewer": "site-review-vIsj6uiFICo6UkecMLzAPSVYMq0XaCV0OujA-dLzO1Y",
+      "scope": "The target covers the printed Conjecture 2(2). Conjecture 2(1) asks about singleton complements, and the preceding observation on page 6 starts at the fourth row.",
+      "source_statement": "In §3.1, page 6, Conjecture 2(2) prints A₂(i) = A₁(i) + 1 for every i ≥ 3. Page 5 defines both quantities for the greedy rows."
+    },
+    "dependencies": "The frozen proposition uses the natural-number order and finite sums in Mathlib and two local definitions. The proof file imports the fixed TrureTuring module and cites its result.",
+    "domains": "The paper defines natural numbers as positive integers. Lean naturals represent row labels subject to 3 ≤ i, positive row candidates through 0 < a, and zero-based positions by shifting the paper labels.",
+    "nonvacuity": "Theorem 2 establishes admissible greedy choices at every step. The third row supplies an explicit least omitted value 2, so the endpoint test satisfies the antecedent.",
+    "preparer": "site-publication-d4f14db0cfb654fafd935c0dde0a8fb9384de1ed",
+    "reviewer": "site-review-vIsj6uiFICo6UkecMLzAPSVYMq0XaCV0OujA-dLzO1Y",
+    "source_sha256": "849dbd6343e9275f9706e48876fa71b79f14a1cee135c5b73289e95b38daa854",
+    "target_digest": "22c3715904957f79ae2a2a1b22a4178b7991606ca8725a7f4b2619b4863204cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michał Dębski",
+      "Jarosław Grytczuk",
+      "Paweł Naroski",
+      "Bartłomiej Pawlik",
+      "Jakub Przybyło",
+      "Małgorzata Śleszyńska-Nowak"
+    ],
+    "locator": "§3.1, p. 6, Conjecture 2(2), as printed with i ≥ 3. The greedy construction and the definitions of A1 and A2 appear on pp. 5–6, and Algorithm 1 is on p. 11.",
+    "path": "README.md",
+    "prior_credit": "The six authors printed the universal relation as Conjecture 2(2). Their explicit third row and the stated omitted value on p. 5 already imply a counterexample at i=3: A₁(3)=2 and A₂(3)=4. The preceding observation on p. 6 uses i≥4. TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 formally refutes the printed relation, including verification of the greedy row recurrence and the least omitted value.",
+    "revision": "d4f14db0cfb654fafd935c0dde0a8fb9384de1ed",
+    "sha256": "849dbd6343e9275f9706e48876fa71b79f14a1cee135c5b73289e95b38daa854"
+  },
+  "source_digest": "849dbd6343e9275f9706e48876fa71b79f14a1cee135c5b73289e95b38daa854",
+  "sources": {
+    "README.md": {
+      "sha256": "849dbd6343e9275f9706e48876fa71b79f14a1cee135c5b73289e95b38daa854"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Lattice.Nat\nimport Mathlib.Algebra.BigOperators.Intervals\nimport Mathlib.Tactic.IntervalCases\nimport Mathlib.Tactic.NormNum.BigOperators\n\nopen scoped BigOperators\nopen Set\n\ndef debskiBarrycadePartialSums (mu : ℕ → ℕ) : Set ℕ :=\n  {s | ∃ k, s = ∑ i ∈ Finset.range (k + 1), mu i}\n\nnoncomputable def debskiBarrycadeRow : ℕ → ℕ → ℕ\n  | r, k => sInf {a | 0 < a ∧ (∀ i : Fin k, debskiBarrycadeRow r i ≠ a) ∧\n      (∑ i : Fin k, debskiBarrycadeRow r i) + a ∉\n        ⋃ j : {j // j < r}, debskiBarrycadePartialSums (fun n => debskiBarrycadeRow j.1 n)}\ntermination_by r k => (r, k)\ndecreasing_by\n  · exact Prod.Lex.right _ i.isLt\n  · exact Prod.Lex.left _ _ j.2\n  · exact Prod.Lex.right _ i.2\n\ndef wishpool_target_prop : Prop := ∀ i : ℕ, 3 ≤ i → ∀ n : ℕ,\n  IsLeast {m : ℕ | 0 < m ∧ ∀ k, debskiBarrycadeRow (i - 1) k ≠ m} n → debskiBarrycadeRow (i - 1) 0 = n + 1\n",
+    "state": "preparing",
+    "target_digest": "22c3715904957f79ae2a2a1b22a4178b7991606ca8725a7f4b2619b4863204cd"
+  },
+  "target_id": "proposition"
+}
